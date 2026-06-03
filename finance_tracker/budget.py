@@ -1,6 +1,7 @@
 """Budget model and alert thresholds."""
 
 from finance_tracker.constants import ALL_EXPENSE_CATEGORIES
+from finance_tracker.exceptions import FinanceError
 
 WARNING_THRESHOLD = 0.80
 
@@ -10,12 +11,13 @@ class Budget:
 
     def __init__(self, category: str, monthly_limit: float) -> None:
         if category not in ALL_EXPENSE_CATEGORIES:
-            raise ValueError(
-                f"Budget category must be an expense category. Got: {category}"
+            raise FinanceError(
+                f"Budget category must be an expense category. "
+                f"Got: {category}"
             )
         limit = float(monthly_limit)
         if limit <= 0:
-            raise ValueError("Monthly limit must be greater than zero.")
+            raise FinanceError("Monthly limit must be greater than zero.")
         self.category = category
         self.monthly_limit = limit
 
@@ -31,6 +33,7 @@ class Budget:
         return spent > self.monthly_limit
 
     def warning_level(self, spent: float) -> str:
+        """Return alert status: ok, warning (>=80%), over (>100%)."""
         ratio = spent / self.monthly_limit
         if ratio > 1.0:
             return "over"

@@ -8,37 +8,44 @@ from finance_tracker.constants import (
     EXPENSE_CATEGORIES,
     INCOME_CATEGORIES,
 )
+from finance_tracker.exceptions import FinanceError
 
 
 def validate_date(date_str: str) -> str:
+    """Validate YYYY-MM-DD date string."""
     if not isinstance(date_str, str):
-        raise ValueError("Date must be a string in YYYY-MM-DD format.")
+        raise FinanceError("Date must be a string in YYYY-MM-DD format.")
     try:
         datetime.strptime(date_str, "%Y-%m-%d")
     except ValueError as exc:
-        raise ValueError(
+        raise FinanceError(
             f"Invalid date '{date_str}'. Use YYYY-MM-DD format."
         ) from exc
     return date_str
 
 
 def validate_amount(amount: float) -> float:
+    """Validate positive amount."""
     try:
         value = float(amount)
     except (TypeError, ValueError) as exc:
-        raise ValueError("Amount must be a positive number.") from exc
+        raise FinanceError("Amount must be a positive number.") from exc
     if value <= 0:
-        raise ValueError("Amount must be greater than zero.")
+        raise FinanceError("Amount must be greater than zero.")
     return value
 
 
 def validate_trans_type(trans_type: str) -> str:
+    """Validate transaction type is income or expense."""
     if trans_type not in ("income", "expense"):
-        raise ValueError("Transaction type must be 'income' or 'expense'.")
+        raise FinanceError(
+            "Transaction type must be 'income' or 'expense'."
+        )
     return trans_type
 
 
 def validate_category(category: str, trans_type: str) -> str:
+    """Validate category matches transaction type."""
     if trans_type == "income":
         allowed = ALL_INCOME_CATEGORIES
         names = ", ".join(INCOME_CATEGORIES)
@@ -46,7 +53,7 @@ def validate_category(category: str, trans_type: str) -> str:
         allowed = ALL_EXPENSE_CATEGORIES
         names = ", ".join(EXPENSE_CATEGORIES)
     if category not in allowed:
-        raise ValueError(
+        raise FinanceError(
             f"Invalid category '{category}' for {trans_type}. "
             f"Allowed: {names}"
         )
