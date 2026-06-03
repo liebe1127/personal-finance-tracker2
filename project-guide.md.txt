@@ -1,0 +1,72 @@
+# Personal Finance Tracker - Project Specification & Rules (6-Branch Edition)
+
+## 1. 공통 개발 규칙 및 코드 스타일 (Core Rules)
+- [cite_start]**프로그래밍 패러다임**: 철저한 객체 지향 프로그래밍(OOP) 구조 준수[cite: 6, 113].
+- **네이밍 규칙 (PEP 8)**: 
+  - [cite_start]클래스명: `PascalCase` [cite: 98, 102, 106, 110]
+  - [cite_start]변수명 및 메서드명: `snake_case` [cite: 113]
+- **데이터 규격**:
+  - [cite_start]모든 날짜는 `YYYY-MM-DD` 형식의 문자열로 처리[cite: 14, 93].
+  - [cite_start]모든 금액(Amount)은 0보다 큰 양수(`float`)여야 하며 유효성 검사 필수[cite: 77, 93].
+  - [cite_start]거래 유형(Transaction Type)은 반드시 `"income"` 또는 `"expense"` 중 하나여야 함[cite: 93, 100].
+
+---
+
+## 2. 필수 구현 클래스 구조 (Required Classes)
+
+### [cite_start]class Transaction [cite: 98]
+- [cite_start]**Attributes**: `date`, `amount`, `category`, `description`, `trans_type`[cite: 100].
+- [cite_start]**Methods**: `to_dict()`, `from_dict()`, `__str__()`, `is_expense()`, `is_income()`[cite: 101].
+
+### [cite_start]class Budget [cite: 102]
+- [cite_start]**Attributes**: `category`, `monthly_limit`[cite: 103].
+- [cite_start]**Methods**: `remaining(spent)`, `percentage_used(spent)`, `is_over(spent)`, `__str__()`[cite: 105].
+
+### [cite_start]class FinanceTracker [cite: 106]
+- [cite_start]**Attributes**: `transactions` (list), `budgets` (dict), `filename`[cite: 108].
+- [cite_start]**Methods**: `add_transaction()`, `filter()`, `monthly_summary()`, `budget_status()`, `export_csv()`, `save()`, `load()`[cite: 109].
+
+### [cite_start]class FinanceError(Exception) [cite: 110]
+- [cite_start]**Description**: 잘못된 금액, 카테고리, 예산/잔액 경고 처리를 위한 커스텀 예외[cite: 77, 111].
+
+---
+
+## 3. 브랜치별 기능 분담 (6-Branch Assignment)
+
+### 🌿 Branch 1: `feature/1-transaction`
+- [cite_start]**담당**: `Transaction` 클래스 및 거래 기본 로직 구현[cite: 98, 99].
+- **요구조건**:
+  - [cite_start]수입 카테고리: Salary, Allowance, Scholarship, Gift, Other[cite: 81].
+  - [cite_start]지출 카테고리: Food, Transport, Housing, Entertainment, Health, Education, Other[cite: 80].
+  - [cite_start]날짜 및 금액 입력 유효성 검사 로직[cite: 16, 79].
+
+### 🌿 Branch 2: `feature/2-budget`
+- [cite_start]**담당**: `Budget` 클래스 및 예산 알림 시스템[cite: 102, 103].
+- **요구조건**:
+  - [cite_start]카테고리별 월간 예산 한도 설정 기능[cite: 75, 82].
+  - [cite_start]지출이 예산의 **80% 도달 시 경고**, **100% 초과 시 플래그** 표시 로직 구현[cite: 85, 113].
+
+### 🌿 Branch 3: `feature/3-search-filter`
+- [cite_start]**담당**: 거래 조회 및 검색 엔진[cite: 83, 88].
+- **요구조건**:
+  - [cite_start]카테고리, 날짜 범위, 유형(`income`/`expense`)별 필터링 기능[cite: 83].
+  - [cite_start]설명(`description`) 키워드 대소문자 구분 없는 검색 기능 구현[cite: 88].
+
+### 🌿 Branch 4: `feature/4-tracker-core`
+- [cite_start]**담당**: `FinanceTracker` 핵심 연산 및 리포트[cite: 106, 109].
+- **요구조건**:
+  - [cite_start]실시간 잔액(Running Balance) 추적 및 마이너스 잔액 경고 처리[cite: 86].
+  - [cite_start]월간 요약: 총 수입, 총 지출, 순 저축액, 카테고리별 통계 연산[cite: 84].
+
+### 🌿 Branch 5: `feature/5-persistence-io`
+- [cite_start]**담당**: 데이터 지속성 및 파일 입출력[cite: 76, 89].
+- **요구조건**:
+  - [cite_start]JSON 파일 저장/로드 (`save`, `load`)[cite: 89, 113].
+  - [cite_start]전체 거래 내역 CSV 내보내기 (`export_csv`)[cite: 76, 87].
+  - [cite_start]공통 커스텀 예외 클래스 `FinanceError` 정의[cite: 110].
+
+### 🌿 Branch 6: `feature/6-cli-ui-bonus`
+- [cite_start]**담당**: CLI 사용자 인터페이스 및 보너스 과제[cite: 14, 113].
+- **요구조건**:
+  - [cite_start]메뉴 기반의 CLI 환경 및 정렬된 테이블 형식의 데이터 출력 구현[cite: 14, 113].
+  - [cite_start]**보너스 도전 과제**: 월간 비교, 정기 거래 자동 추가, 저축 목표 중 택 1 이상 구현[cite: 116, 117, 118, 119].
